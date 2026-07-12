@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUNGSANG X CHEAT🚀 | ADMIN TẠO KEY</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;color:#fff}
+body{min-height:100vh;background:#001220;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:-2px;background:conic-gradient(from 0deg,#0099ff,#00ccff,#0066cc,#00ffff,#0099ff);background-size:400% 400%;animation:xoaySang 6s linear infinite;z-index:-2;filter:blur(25px);opacity:.55}
+body::after{content:"";position:fixed;inset:0;background:#001220;z-index:-1}
+@keyframes xoaySang{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes songSang{0%,100%{box-shadow:0 0 12px #00aaff,0 0 24px #00aaff,inset 0 0 8px #00aaff}50%{box-shadow:0 0 28px #00ffff,0 0 55px #0088ff,inset 0 0 18px #00ccff}}
+.khung{max-width:1100px;margin:30px auto;padding:25px;border-radius:18px;position:relative;animation:songSang 3.5s ease-in-out infinite;background:rgba(0,20,40,.85);transform-style:preserve-3d;transition:transform .4s}
+.khung:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg)}
+h1{text-align:center;font-size:32px;margin-bottom:22px;text-shadow:0 0 12px #00ccff,0 0 22px #0088ff;letter-spacing:1.5px}
+input,select,button{width:100%;padding:12px 15px;margin:8px 0;border-radius:10px;border:1px solid #0088cc;background:rgba(0,40,80,.6);outline:none;font-size:15px;transition:.3s}
+input:focus,select:focus{box-shadow:0 0 15px #00ccff;border-color:#00ffff}
+button{background:linear-gradient(120deg,#0066cc,#00aaff,#00ccff);font-weight:700;cursor:pointer;font-size:16px;letter-spacing:1px}
+button:hover{filter:brightness(1.2);transform:translateY(-1.5px);box-shadow:0 8px 22px #00aaff}
+button.danger{background:linear-gradient(120deg,#cc0000,#ff3333,#ff6600)}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{padding:10px;border:1px solid #0066aa;text-align:center;font-size:13.5px;background:rgba(0,30,60,.5)}
+th{background:#003366;text-shadow:0 0 6px #00ccff}
+.an{display:none !important}
+.thongbao{padding:12px;border-radius:10px;margin:10px 0;text-align:center;font-weight:700}
+.thanhcong{background:rgba(0,200,100,.25);border:1px solid #00ff88;box-shadow:0 0 12px #00ff88}
+.loi{background:rgba(255,50,50,.25);border:1px solid #ff4444;box-shadow:0 0 12px #ff4444}
+</style>
+</head>
+<body>
+
+<!-- MÀN HÌNH ĐĂNG NHẬP -->
+<div id="manDangNhap" class="khung">
+  <h1>🔐 ADMIN ĐĂNG NHẬP</h1>
+  <input type="password" id="mk" placeholder="Nhập mật khẩu quản trị">
+  <button onclick="dangNhap()">XÁC NHẬN</button>
+  <div id="tbDN" class="thongbao loi an"></div>
+</div>
+
+<!-- MÀN HÌNH QUẢN TRỊ -->
+<div id="manQuanTri" class="khung an">
+  <h1>⚡ TRUNGSANG X CHEAT🚀 | BAN QUẢN TRỊ KEY</h1>
+  
+  <h3 style="margin:15px 0 8px;color:#00e0ff;text-shadow:0 0 6px #00e0ff">➕ TẠO KEY MỚI</h3>
+  <select id="thoihan">
+    <option value="86400000">⏳ 1 NGÀY</option>
+    <option value="604800000">📅 1 TUẦN</option>
+    <option value="2592000000">🗓️ 1 THÁNG (30 NGÀY)</option>
+  </select>
+  <button onclick="taoKey()">✨ TẠO KEY NGẪU NHIÊN</button>
+  <div id="tbTao" class="thongbao an"></div>
+
+  <h3 style="margin:25px 0 8px;color:#00e0ff;text-shadow:0 0 6px #00e0ff">📋 DANH SÁCH KEY & LỊCH SỬ HOÀN CHỈNH</h3>
+  <table id="bangKey"></table>
+  <br>
+  <button onclick="xoaTatCa()" class="danger">🗑️ XÓA TẤT CẢ DỮ LIỆU</button>
+</div>
+
+<script>
+const MATKHAU = "PROXYVIPSIEUNGONBORE";
+const KHO = "TSXCHEAT_KEY_ADMIN";
+
+function dangNhap(){
+  if(document.getElementById("mk").value === MATKHAU){
+    document.getElementById("manDangNhap").classList.add("an");
+    document.getElementById("manQuanTri").classList.remove("an");
+    taiDuLieu();
+  }else{
+    const tb=document.getElementById("tbDN");
+    tb.textContent="❌ MẬT KHẨU SAI, VUI LÒNG NHẬP LẠI";
+    tb.classList.remove("an","thanhcong");tb.classList.add("loi");
+  }
+}
+document.getElementById("mk").addEventListener("keydown",e=>{if(e.key==="Enter")dangNhap()});
+
+function layDS(){return JSON.parse(localStorage.getItem(KHO)||"[]")}
+function luuDS(ds){localStorage.setItem(KHO,JSON.stringify(ds))}
+
+function taoKey(){
+  const ds=layDS();
+  const key="TSXC-"+Math.random().toString(36).slice(2,8).toUpperCase()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  const obj={
+    key:key,
+    thoihan:Number(document.getElementById("thoihan").value),
+    tenThoiHan:document.getElementById("thoihan").options[document.getElementById("thoihan").selectedIndex].text,
+    ngayTao:Date.now(),
+    ngayKichHoat:null,
+    ngayHetHan:null,
+    trangThai:"CHUA_KICH_HOAT", // CHUA_KICH_HOAT / DANG_SU_DUNG / KHOA / HET_HAN
+    lichSu:[{hanhDong:"TẠO KEY",thoiGian:Date.now()}]
+  };
+  ds.unshift(obj);luuDS(ds);taiDuLieu();
+  const tb=document.getElementById("tbTao");
+  tb.innerHTML=`✅ TẠO THÀNH CÔNG<br><b style="font-size:20px;color:#00ffff">${key}</b><br>Thời hạn: ${obj.tenThoiHan}<br><i>⏱️ Thời gian chỉ bắt đầu tính khi người dùng kích hoạt</i>`;
+  tb.classList.remove("an","loi");tb.classList.add("thanhcong");
+}
+
+function khoaMo(key){
+  const ds=layDS();const k=ds.find(x=>x.key===key);
+  if(!k)return;
+  if(k.trangThai==="KHOA"){
+    k.trangThai=k.ngayKichHoat?"DANG_SU_DUNG":"CHUA_KICH_HOAT";
+    k.lichSu.push({hanhDong:"MỞ KHÓA",thoiGian:Date.now()});
+  }else{
+    k.trangThai="KHOA";
+    k.lichSu.push({hanhDong:"KHÓA TẠM THỜI",thoiGian:Date.now()});
+  }
+  luuDS(ds);taiDuLieu();
+}
+
+function taiDuLieu(){
+  const ds=layDS();const bang=document.getElementById("bangKey");
+  let html=`<tr><th>KEY</th><th>GÓI</th><th>NGÀY TẠO</th><th>LÚC KÍCH HOẠT</th><th>HẾT HẠN</th><th>TRẠNG THÁI</th><th>HÀNH ĐỘNG</th></tr>`;
+  if(ds.length===0)html+=`<tr><td colspan="7">CHƯA CÓ KEY NÀO ĐƯỢC TẠO</td></tr>`;
+  ds.forEach(k=>{
+    const tt={
+      CHUA_KICH_HOAT:"🟡 CHƯA KÍCH HOẠT",
+      DANG_SU_DUNG:"🟢 ĐANG HOẠT ĐỘNG",
+      KHOA:"🔴 ĐÃ KHÓA",
+      HET_HAN:"⚫ HẾT HẠN"
+    }[k.trangThai];
+    html+=`<tr>
+      <td><code style="color:#00ffff">${k.key}</code></td>
+      <td>${k.tenThoiHan}</td>
+      <td>${new Date(k.ngayTao).toLocaleString("vi-VN")}</td>
+      <td>${k.ngayKichHoat?new Date(k.ngayKichHoat).toLocaleString("vi-VN"):"—"}</td>
+      <td>${k.ngayHetHan?new Date(k.ngayHetHan).toLocaleString("vi-VN"):"—"}</td>
+      <td>${tt}</td>
+      <td><button onclick="khoaMo('${k.key}')" style="width:auto;padding:6px 10px;font-size:13px">${k.trangThai==="KHOA"?"MỞ":"KHÓA"}</button></td>
+    </tr>`;
+  });
+  bang.innerHTML=html;
+}
+
+function xoaTatCa(){if(confirm("BẠN CHẮC CHẮN MUỐN XÓA HẾT TẤT CẢ KEY & LỊCH SỬ?")){localStorage.removeItem(KHO);taiDuLieu()}}
+</script>
+</body>
+</html>
